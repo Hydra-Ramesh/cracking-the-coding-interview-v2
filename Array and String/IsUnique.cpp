@@ -46,6 +46,27 @@
     return true;
  }
 
+ /*
+ * Use a single integer as a bit vector to keep track of the characters that have been seen.
+ * Each bit in the integer represents a character. If a character is seen again, return false.
+ * If the string length is greater than 128, return false since there are only 128 unique ASCII characters.
+ */
+
+bool isUniqueOPT(string str){
+    int n=str.length();
+    if(n>128){
+        return false;
+    }
+    int checker=0;
+    for(int i=0;i<n;i++){
+        int val=str[i]-'a';
+        if((checker & (1<<val))>0){
+            return false;
+        }
+        checker|=(1<<val);
+    }
+    return true;
+ }
  int main(){
     string str;cin>>str;
     if(isUnique(str)){
