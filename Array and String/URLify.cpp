@@ -37,7 +37,8 @@ string URLify(string str,int n){
 int main(){
     string str;
     int n;
-    cin>>str>>n;
+    getline(cin,str);
+    cin>>n;
     cout<<URLify(str,n)<<endl;
     return 0;
 }
