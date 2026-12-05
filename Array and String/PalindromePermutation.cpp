@@ -73,7 +73,7 @@ bool isPermutationPalindromeOPT2(string str){
 }
 int main(){
     string str;
-    cin>>str;
+    getline(cin,str);
     if(isPermutationOfPalindrome(str)){
         cout<<"true"<<endl;
     }else{
